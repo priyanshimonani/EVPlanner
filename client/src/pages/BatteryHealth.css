@@ -1,0 +1,91 @@
+.battery-header {
+  margin: 32px 0;
+}
+
+.battery-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.battery-result-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.result-label {
+  font-family: 'Geist Sans', 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+}
+
+.massive-score {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(8rem, 15vw, 14rem);
+  line-height: 0.8;
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: 32px;
+  transition: opacity 0.3s ease;
+}
+
+.massive-score .percent-sign {
+  font-size: 0.4em;
+  font-family: 'Geist Sans', 'Inter', sans-serif;
+  vertical-align: super;
+  margin-left: -5px;
+}
+
+.loading-score {
+  opacity: 0.5;
+}
+
+.health-classification {
+  margin-top: 16px;
+}
+
+.battery-controls-panel {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  justify-content: center;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.control-label {
+  font-family: 'Geist Sans', 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.control-value {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .battery-layout { grid-template-columns: 1fr; }
+  .massive-score { font-size: 8rem; }
+  .battery-controls-panel { padding: 24px; }
+}

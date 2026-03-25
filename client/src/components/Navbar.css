@@ -1,0 +1,103 @@
+.navbar-wrapper {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* Let clicks pass through except on the capsule */
+}
+
+.navbar-capsule {
+  pointer-events: auto;
+  background: rgba(26, 26, 26, 0.85); /* Matte Charcoal (#1A1A1A) */
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 24px;
+  gap: 32px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.logo-icon { font-size: 1.2rem; }
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  color: #666666; /* Muted grey per spec */
+  font-family: 'Geist Sans', 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  opacity: 0.8;
+}
+
+.nav-link:hover {
+  opacity: 1;
+  color: #a3a3a3;
+}
+
+.nav-link.active {
+  color: #0D0D0D; /* Deep Obsidian text on orange */
+  font-weight: 600;
+  opacity: 1;
+}
+
+.nav-active-pill {
+  position: absolute;
+  inset: 0;
+  background: #FF5F1F; /* Matte Blaze Orange flat */
+  border-radius: 9999px;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .navbar-wrapper {
+    top: auto;
+    bottom: 24px;
+  }
+  .navbar-capsule {
+    padding: 6px 6px 6px 16px;
+    gap: 16px;
+  }
+  .navbar-logo {
+    display: none; /* Hide logo on mobile to save space for links */
+  }
+  .nav-link { 
+    padding: 10px 14px; 
+    font-size: 0.82rem; 
+  }
+}
